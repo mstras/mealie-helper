@@ -13,7 +13,7 @@ from typing import Literal
 import requests
 from apscheduler.schedulers.background import BackgroundScheduler
 from fastapi import Depends, FastAPI, HTTPException, Request, status
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, Response
 from fastapi.security import HTTPBasic, HTTPBasicCredentials
 from pydantic import BaseModel
 
@@ -606,6 +606,41 @@ def prune(dry_run: bool = True):
     return with_lock("prune", lambda: prune_unused_foods(dry_run))
 
 
+FAVICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#34d399"/>
+      <stop offset="1" stop-color="#0f766e"/>
+    </linearGradient>
+    <linearGradient id="bowl" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e6fffa"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#bg)"/>
+  <!-- ingredient lines being parsed into tags -->
+  <g stroke-linecap="round">
+    <line x1="64" y1="70" x2="118" y2="70" stroke="#ffffff" stroke-opacity=".55" stroke-width="12"/>
+    <rect x="132" y="60" width="52" height="20" rx="10" fill="#fef3c7"/>
+    <line x1="64" y1="104" x2="100" y2="104" stroke="#ffffff" stroke-opacity=".55" stroke-width="12"/>
+    <rect x="114" y="94" width="70" height="20" rx="10" fill="#ffffff"/>
+  </g>
+  <!-- bowl -->
+  <path d="M48 134 H208 a6 6 0 0 1 6 6 C214 182 176 206 128 206 C80 206 42 182 42 140 a6 6 0 0 1 6 -6 Z" fill="url(#bowl)"/>
+  <rect x="96" y="204" width="64" height="12" rx="6" fill="#ccfbf1"/>
+  <!-- leaf -->
+  <path d="M150 166 c14 -18 34 -20 40 -18 c-2 18 -20 30 -40 18 Z" fill="#10b981"/>
+  <path d="M152 165 c10 -6 20 -10 30 -12" stroke="#ecfdf5" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <!-- sparkle -->
+  <path d="M206 34 l6 16 16 6 -16 6 -6 16 -6 -16 -16 -6 16 -6 Z" fill="#fde68a"/>
+</svg>"""
+
+
+@app.get("/favicon.svg", include_in_schema=False)
+def favicon():
+    return Response(FAVICON_SVG, media_type="image/svg+xml")
+
+
 @app.get("/", response_class=HTMLResponse)
 def index():
     return INDEX_HTML
@@ -617,6 +652,7 @@ INDEX_HTML = """<!doctype html>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Mealie Helper</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <style>
     body { font-family: system-ui, sans-serif; background: #111827; color: #f3f4f6; max-width: 960px; margin: 24px auto; padding: 0 16px; }
     .card { background: #1f2937; border-radius: 10px; padding: 16px 20px; margin-bottom: 16px; }

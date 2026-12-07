@@ -1,6 +1,14 @@
-# Mealie Helper
+<p align="center">
+  <img src="assets/banner.png" alt="Mealie Helper" width="800">
+</p>
 
-![version](https://img.shields.io/badge/version-1.0.0-blue) · [Changelog](CHANGELOG.md)
+<p align="center">
+  <a href="https://github.com/mstras/mealie-helper/releases/latest"><img src="https://img.shields.io/github/v/release/mstras/mealie-helper?color=10b981" alt="release"></a>
+  <img src="https://img.shields.io/badge/docker-compose-0f766e" alt="docker compose">
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/changelog-v1.0.0-374151" alt="changelog"></a>
+</p>
+
+# Mealie Helper
 
 Small FastAPI + APScheduler companion for Mealie. It has a web dashboard on port `8095` and does four things:
 
@@ -9,6 +17,16 @@ Small FastAPI + APScheduler companion for Mealie. It has a web dashboard on port
 - **Library audit**: lists recipes that can't be scaled, likely duplicate foods (for example "apple" and "apples") and unused foods and units.
 - **Prune unused foods**: always shows a preview first, then takes a backup and deletes.
 - **Optional auto-parse**: a scheduler that runs live parses on an interval.
+
+## What it does
+
+<p align="center"><img src="assets/flow.png" alt="Plain-text ingredients become structured quantity, unit and food" width="800"></p>
+
+## Dashboard
+
+<p align="center"><img src="assets/dashboard.png" alt="Mealie Helper dashboard showing a dry run and a foods-only preview" width="800"></p>
+
+<sub>Screenshot from sample data: a dry-run parse followed by a foods-only preview.</sub>
 
 ## Files
 | File | Purpose |
