@@ -1,5 +1,7 @@
 # Mealie Helper
 
+![version](https://img.shields.io/badge/version-1.0.0-blue) · [Changelog](CHANGELOG.md)
+
 Small FastAPI + APScheduler companion for Mealie. It has a web dashboard on port `8095` and does four things:
 
 - **Ingredient parsing**: finds unparsed ingredient lines and runs them through Mealie's own parser (`nlp`, `openai` or `brute`). It matches them to existing foods and units and can create foods that are missing. It supports dry runs and takes a backup before any live change.

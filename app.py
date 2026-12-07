@@ -17,6 +17,8 @@ from fastapi.responses import HTMLResponse
 from fastapi.security import HTTPBasic, HTTPBasicCredentials
 from pydantic import BaseModel
 
+__version__ = "1.0.0"
+
 
 # ---------------------------------------------------------------------------
 # Config
@@ -58,6 +60,7 @@ STATE = {
     "interval_min": AUTO_PARSE_INTERVAL_MIN,
     "default_parser": DEFAULT_PARSER,
     "token_set": bool(MEALIE_TOKEN),
+    "version": __version__,
 }
 
 SESSION = requests.Session()
@@ -543,7 +546,7 @@ def require_auth(request: Request, creds: HTTPBasicCredentials | None = Depends(
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, headers={"WWW-Authenticate": "Basic"})
 
 
-app = FastAPI(title="Mealie Helper", lifespan=lifespan, dependencies=[Depends(require_auth)])
+app = FastAPI(title="Mealie Helper", version=__version__, lifespan=lifespan, dependencies=[Depends(require_auth)])
 
 
 class ParseRequest(BaseModel):
@@ -555,7 +558,7 @@ class ParseRequest(BaseModel):
 
 @app.get("/healthz")
 def healthz():
-    return {"ok": True}
+    return {"ok": True, "version": __version__}
 
 
 @app.get("/api/status")
@@ -629,7 +632,7 @@ INDEX_HTML = """<!doctype html>
   </style>
 </head>
 <body>
-  <h1>Mealie Helper</h1>
+  <h1>Mealie Helper <small id="ver" style="font-size:13px;opacity:.6"></small></h1>
   <div class="card">
     <div class="row"><span class="badge" id="statusBadge">Loading...</span><span id="lastSummary"></span></div>
     <div class="row">
@@ -668,7 +671,7 @@ INDEX_HTML = """<!doctype html>
       b.className = 'badge' + (!d.token_set ? ' err' : d.running ? ' busy' : '');
       b.textContent = !d.token_set ? 'NO TOKEN' : d.running ? 'RUNNING: ' + d.current_job : (d.auto_enabled ? `AUTO (${d.interval_min}m)` : 'IDLE');
       document.querySelectorAll('button.act').forEach(x => x.disabled = d.running);
-      if (!initialized) { document.getElementById('parserMode').value = d.default_parser; initialized = true; }
+      if (!initialized) { document.getElementById('parserMode').value = d.default_parser; document.getElementById('ver').textContent = 'v' + d.version; initialized = true; }
       document.getElementById('lastSummary').textContent = d.last_summary + (d.last_run ? ` (${d.last_run})` : '');
       const el = document.getElementById('logOut');
       const atBottom = el.scrollTop + el.clientHeight >= el.scrollHeight - 20;
