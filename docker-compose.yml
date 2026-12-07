@@ -1,0 +1,20 @@
+services:
+  mealie-helper:
+    build: .
+    image: mealie-helper:local
+    container_name: mealie-helper
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "${HELPER_PORT:-8095}:8095"
+    volumes:
+      - ./data:/data
+    networks:
+      - mealie
+
+networks:
+  mealie:
+    external: true
+    # Must be the network your Mealie container is on.
+    # Check with: docker inspect mealie --format '{{json .NetworkSettings.Networks}}'
+    name: ${MEALIE_NETWORK:-mealie}
