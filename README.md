@@ -72,3 +72,7 @@ Matching ignores capitals and checks each food's name, plural name and aliases. 
 - **Prune** only checks recipe ingredients. A food used only in shopping lists or meal plans counts as unused.
 - **Dashboard login:** set `HELPER_PASSWORD` in `.env` to turn on basic auth. This is recommended, because the app holds an admin Mealie token. `/healthz` stays open for the healthcheck.
 - **Dockhand:** the stack is a standard compose project with `.env`, so it can be imported as-is.
+
+## License
+
+Copyright © 2026 Michael Strasser. All rights reserved. The source code is published for viewing only: it may not be used, copied, modified, hosted or redistributed without written permission. See [LICENSE](LICENSE).
